@@ -1,22 +1,20 @@
 public abstract class Ride implements IRide {
-    private int rideId;
-    private String pickupLocation;
-    private IDateTime pickupTime;
-    private String dropoffLocation;
-    private IDateTime dropoffTime;
-    private IDriver driver;
+    private final int rideId;
+    private final String pickupLocation;
+    private final String dropoffLocation;
+    private final IDriver driver;
+    private final ITimeSlot timeSlot;
 
     //constructor
-    public Ride(int rideId, String pickupLocation, IDateTime pickupTime, String dropoffLocation, IDateTime dropoffTime, IDriver driver) {
+    public Ride(int rideId, String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, IDriver driver) {
         this.rideId = rideId;
         this.pickupLocation = pickupLocation;
-        this.pickupTime = pickupTime;
         this.dropoffLocation = dropoffLocation;
-        this.dropoffTime = dropoffTime;
+        this.timeSlot = timeSlot;
         this.driver = driver;
     }
 
-    //setters and getters
+    //getters
     @Override
     public int getRideId() {
         return rideId;
@@ -28,28 +26,13 @@ public abstract class Ride implements IRide {
     }
 
     @Override
-    public void setPickupLocation(String pickupLocation) {
-        this.pickupLocation = pickupLocation;
-    }
-
-    @Override
-    public IDateTime getPickupTime() {
-        return pickupTime;
-    }
-
-    @Override
     public String getDropoffLocation() {
         return dropoffLocation;
     }
 
     @Override
-    public void setDropoffLocation(String dropoffLocation) {
-        this.dropoffLocation = dropoffLocation;
-    }
-
-    @Override
-    public IDateTime getDropoffTime() {
-        return dropoffTime;
+    public ITimeSlot getTimeSlot() {
+        return timeSlot;
     }
 
     @Override
@@ -57,27 +40,30 @@ public abstract class Ride implements IRide {
         return driver;
     }
 
-    @Override
-    public void setDriver(IDriver driver) {
-        this.driver = driver;
-    }
-
 
     //checks if a rider is part of the ride
     @Override
     public abstract boolean hasRider(int riderId);
     
-    //compares rides by pickup location
+    //compares rides by ride id
     @Override
     public int compareTo(IRide other) {
-        return this.pickupLocation.compareToIgnoreCase(other.getPickupLocation());
+        if(this.rideId < other.getRideId()) {
+            return -1; //this ride has a smaller id
+        } 
+        else if(this.rideId > other.getRideId()) {
+            return 1; //this ride has a bigger id
+        } 
+        else {
+            return 0; //same id
+        }
     }
 
     //returns ride info
     @Override
     public String toString() {
         return String.format("Ride ID: %d, Pickup: %s at %s, Dropoff: %s at %s, Driver: %s",
-                rideId, pickupLocation, pickupTime.format(), dropoffLocation, dropoffTime.format(),
+                rideId, pickupLocation, timeSlot.getStart().format(), dropoffLocation, timeSlot.getEnd().format(),
                 driver != null ? driver.getName() : "No driver assigned");
     }
 

@@ -106,5 +106,3 @@ public class LinkedList<T> implements List<T> {
 		}//end class
 
 
-
-	
