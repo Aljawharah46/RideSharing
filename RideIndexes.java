@@ -277,4 +277,34 @@ public class RideIndexes {
 	}
 }
 
+    //returns number of rides in the ride ID index
+    public int sizeById(){
+        return byRideIdIndex.size();
+    }
+
+    //returns how many different pickup locations there are
+    public int sizeByLocation(){
+        return byPickupLocationIndex.size();
+    }
+
+    //returns how many different pickup times there are
+    public int sizeByTime(){
+        return byPickupTimeIndex.size();
+    }
+
+    //returns the height of the ride ID index
+    public int heightById(){
+        return byRideIdIndex.height();
+    }
+
+    //returns the height of the pickup location index
+    public int heightByLocation(){
+        return byPickupLocationIndex.height();
+    }
+
+    //returns the height of the pickup time index
+    public int heightByTime(){
+        return byPickupTimeIndex.height();
+    }
+
 }
